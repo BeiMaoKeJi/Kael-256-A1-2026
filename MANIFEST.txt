@@ -1,0 +1,55 @@
+Kael-256-A1/2026  完整交付包
+==============================================================
+打包时间：2026-12-29 07:14:40 (UTC+8)
+
+内容：C 参考实现、bitslice 实现、独立 Python 实现、生成器、
+      验证/测评脚本、测试向量、实测结果、安全报告与规格文档。
+      不含编译产物（可执行文件），make 可重新生成。
+
+快速上手：
+  make && ./kael --selftest
+  make check                 # 自检 + 三方对拍 + 积分 + 宽轨迹 + dudect
+  python3 verify.py          # 112 组 C<->Python 交叉验证
+  python3 verify_bs.py       #  92 组 bitslice 三方对拍
+
+建议阅读顺序：README.md -> SECURITY_REPORT.md(§0、§6) -> SPEC.md
+
+警告：未经专业密码学家长期审查的新算法不能用于保护真实重要数据。
+      正式环境请继续使用 SHA-3 / SHAKE / BLAKE3。
+
+--------------------------------------------------------------
+文件清单与 SHA-256（31 个文件）
+--------------------------------------------------------------
+Makefile                        1466  1d2844ed9ee2250b4d239b922fd32916b71242181ccedebe08b22ec16cbdb130
+README.md                       1416  ce6b3c6b44531a2061ba60acae32f68ad95880acdd57e96a108a4cfaa63efd9f
+SECURITY_REPORT.md             19290  82173d0e59329b580940517f6dbd4cb680db3384985f7837408b55ca6b1ffd40
+SPEC.md                        11443  b686d88ff80eae34dd01145f3ad49818537b49d21fede1f80b3f1564fdfc272d
+TESTVECTORS.txt                 4157  6edbb95fa244f7c8971bd04a488368d233e2c1ecf6b101f2a8bbef56cb3473f8
+avalanche_256_1.csv             5806  4cb99c4797d4682bf3ae4d3aade11d2d045a8113ce589f5ff28a84aaafcbcb55
+avalanche_256_64.csv            5806  0e26510f78a344ef598cde7e59b1a3fc814c11c1eda6fdfd10a272e3e01d48a0
+avalanche_512_64.csv           11694  e6d83ad3e9c0c530c69ba29ebed9d89e7207da2a6bdc530dfa7ae906806c9699
+dudect_results.txt               778  8ed31604695a405a666df031044096c37a8a403a35a00ee89a3eb5581a096d6e
+gen_anf.py                      4854  0cf4540aedad5274374e8d000611ddc894ac177e23b4c9483507633c6258c834
+gen_rc.py                       2358  21e25fa4354f009e88e7dbc86346e674bfbe9c377ec6700f6f526176cc5f4519
+integral_6nibble.txt            5761  c3964f38b5b46696d1aea42c511a493016acbe50e60106e08becfcdfead7ecab
+integral_results.txt            5170  9651824660a9d2db4ffe8aac7d5e3d8768a928e657840d8824e67130778d81b9
+kael.c                         10719  12730a0edc80c6b7a41d227e43a6005b6b306790688854322874a0aa2f224c9e
+kael.h                          2381  fdd01bd6e1ca92f86d9a51b6632c7d5429ac56062af421bfaf0b9fd0fa50345b
+kael_anf.h                      7016  deecf13f6264d7f519117dd25311d0ebb955e9298deda36fd530bb72f74028e6
+kael_avalanche.c                4251  026bd0440001a7a77e8a352a74604fa428264d3b1a8ceffa5a650ad14949fe83
+kael_bitslice.c                 7051  c79e28927826bfa92cfb721b6df182fdf9b26c4d02cc30862106549f72b4ac34
+kael_bitslice.h                  326  ad74aaf3fb2dae89fe2eb7428c7f8be816fd8d5262aefd0014046216dc55dcac
+kael_bs_cli.c                   1783  02dde73a293da8fc75701dbd0f5e0f013a9926bd0c19658e681615ff46711144
+kael_cli.c                      5497  a185c98481a829602eab94db866e9e333479417270b6229cd3e992a21c46b887
+kael_diff.c                     5398  39afa3817c34a71b1106e6e5e0bc638b5fb022876a618353661908fc7d673d5d
+kael_dudect.c                   3973  21cc9cab72358b2d33654638ee9322139e8c06fb730d8e2b939e5c2914adf5d9
+kael_integral.c                 6360  4c7358e6627b78e4b8c080ab4fce6217ec326f47a0005670d84055b3a57d9ac4
+kael_rc.h                      18338  eca1ae118f15e1b96a350bcbf42cc3d3fe9f305ec50d84119a7f33a20b192b13
+kael_spec.py                    5934  7a53bb42c4c9021d98ee5a67e2dc380309fc310fb2c8f73ac620622d35d529e4
+kael_wide_trail.c               7177  9b1edd991d4a4560832860859e1663dee53e1b426f544982fe84640b3f319cfc
+vectors.py                      4520  91eda3d6b3a67bc2e31964252c1165684097b117302e435fd4a03070658bfbcf
+verify.py                       2527  780b30c59e33bad81466236d942a3cd15cbaf65e4759e73c893231b6d8aacd0a
+verify_bs.py                    1383  e710e42f267f561f733ddc668b6e9d7d8354af66ca81ea74629839dec16fe268
+wide_trail_results.txt          2221  bce86d47a4ecbba8a86408038561c19bbbd6f55763717b78d1787600856807b2
+
+合计：31 个文件，172.7 KB（未压缩）
